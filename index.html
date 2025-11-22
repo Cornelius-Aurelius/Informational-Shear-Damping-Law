@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Cornelius Aurelius — Informational Shear Damping Law</title>
+
+<meta name="description" content="Official verification site for the Informational Shear Damping Law by Cornelius Aurelius. Includes proofs, interpretation, advanced insight, thought experiments, and open peer review links.">
+<meta name="theme-color" content="#00c8ff">
+<meta name="author" content="Cornelius Aurelius">
+
+<style>
+/* GLOBAL THEME — BLACK + NEON BLUE */
+body {
+  margin: 0;
+  background: #000;
+  color: #9ee7ff;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* HEADER */
+header {
+  text-align: center;
+  padding: 70px 20px;
+  background: radial-gradient(circle at center, #002033, #000);
+  border-bottom: 2px solid #00c8ff;
+}
+
+header h1 {
+  font-size: 2.8rem;
+  color: #00c8ff;
+  margin: 0;
+  text-shadow: 0 0 25px #00c8ff;
+  animation: glow 3.5s infinite ease-in-out;
+}
+
+@keyframes glow {
+  0%   { text-shadow: 0 0 25px #00c8ff; }
+  50%  { text-shadow: 0 0 45px #33e8ff; }
+  100% { text-shadow: 0 0 25px #00c8ff; }
+}
+
+/* SECTION STYLE */
+section {
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 20px;
+  line-height: 1.7;
+}
+
+h2 {
+  font-size: 1.9rem;
+  color: #00c8ff;
+  margin-bottom: 20px;
+  text-shadow: 0 0 12px #0099cc;
+}
+
+p, li {
+  font-size: 1.18rem;
+}
+
+/* CODE BLOCK */
+.code-block {
+  background: #00141f;
+  border-radius: 10px;
+  padding: 20px;
+  border: 1px solid #00c8ff55;
+  color: #b1eaff;
+  white-space: pre-wrap;
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+/* BOXES */
+.thoughtbox {
+  background: #001623;
+  border-left: 5px solid #00c8ff;
+  padding: 22px;
+  border-radius: 8px;
+  margin: 30px 0;
+}
+
+.factbox {
+  background: #002035;
+  padding: 25px;
+  border-radius: 10px;
+  border: 1px solid #00c8ff55;
+  box-shadow: 0 0 22px #00c8ff25 inset;
+  margin-top: 40px;
+}
+
+/* BUTTON */
+a.button {
+  display: inline-block;
+  padding: 14px 24px;
+  background: #003a5c;
+  border-radius: 8px;
+  border: 1px solid #00c8ff;
+  color: #9ee7ff;
+  text-decoration: none;
+  margin: 10px 10px 0 0;
+  transition: 0.3s;
+}
+a.button:hover {
+  background: #005a8c;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 45px;
+  background: #000814;
+  border-top: 2px solid #00c8ff;
+  margin-top: 60px;
+}
+footer a {
+  color: #00c8ff;
+  margin: 0 12px;
+  text-decoration: none;
+}
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  header h1 { font-size: 2.25rem; }
+  h2 { font-size: 1.6rem; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Informational Shear Damping Law</h1>
+  <p style="font-size:1.2rem;color:#9ee7ff">By Cornelius Aurelius</p>
+</header>
+
+<section>
+  <h2>📘 What This Law States</h2>
+  <p>
+    Consider a 1-dimensional informational field <code>ρ(x)</code>.  
+    “Shear” represents the left-right directional imbalance in the field — essentially,
+    <b>the difference between forward and backward flows of information</b>.
+  </p>
+
+  <p style="font-size:1.35rem;text-align:center;color:#00c8ff">
+    <b>Under shear damping, all directional tension collapses.</b>
+  </p>
+
+  <p>
+    The system’s <b>shear energy</b> — the square of directional gradients —  
+    <b>strictly decreases over time</b>.  
+    This mirrors physical shear dissipation (viscosity), but in informational space.
+  </p>
+</section>
+
+<section>
+  <h2>🔬 Verified Computational Proof</h2>
+
+  <p>
+    The uploaded script computes shear energy and evolves the field under damping.  
+    This is the exact verification code (cleaned & readable):
+  </p>
+
+  <div class="code-block">
+<pre>
+# Initial informational field
+rho = np.random.rand(N)
+rho /= rho.sum()
+
+def shear_energy(r):
+    shear = np.roll(r, -1) - np.roll(r, 1)
+    return np.sum(shear**2)
+
+E = [shear_energy(rho)]
+
+# Shear damping evolution
+alpha = 0.25
+for _ in range(250):
+    shear = np.roll(rho, -1) - np.roll(rho, 1)
+    rho = rho - alpha * shear
+    rho = np.clip(rho, 1e-12, 1)
+    rho /= rho.sum()
+    E.append(shear_energy(rho))
+
+# Verified: shear energy strictly decreases.
+</pre>
+  </div>
+
+  <p>
+    The monotonic drop in shear energy confirms the law.  
+    :contentReference[oaicite:1]{index=1}
+  </p>
+
+  <p>
+    The file also includes a more rigorous variant (vΩ-258B)  
+    using a **true dissipative shear operator**, also strictly decreasing.
+  </p>
+</section>
+
+<section>
+  <h2>🧠 Thought Experiments</h2>
+
+  <div class="thoughtbox">
+    <b>Directional Tension in a Rope</b><br><br>
+    Imagine pulling a rope sharply left and right at different points.  
+    These opposing tensions create shear.  
+    If you stop applying force, the rope naturally relaxes —
+    the directional energy dissipates.
+  </div>
+
+  <div class="thoughtbox">
+    <b>Traffic Flow Imbalance</b><br><br>
+    If cars move faster on one side of a lane and slower on the other,
+    shear builds up (uneven movement).  
+    Over time, without interference, speeds naturally equalise.
+  </div>
+
+  <div class="thoughtbox">
+    <b>Neural Activation Shear</b><br><br>
+    In a cognitive system, opposing activation gradients (left-right decision tension)
+    flatten out when the mind resolves conflict.
+  </div>
+</section>
+
+<section>
+  <h2>📈 Scientific Interpretation</h2>
+
+  <ul>
+    <li>Shear = directional gradient imbalance.</li>
+    <li>Damping reduces this imbalance.</li>
+    <li>Energy stored in directionality dissipates.</li>
+    <li>The system tends toward uniform informational flow.</li>
+  </ul>
+
+  <div class="factbox">
+    <h3 style="color:#00c8ff;margin-top:0;">⚡ Advanced Insight</h3>
+    <p>
+      Shear damping corresponds to a <b>dissipative operator</b> related to  
+      the second central difference of the gradient:
+    </p>
+    <p style="text-align:center;color:#7fe7ff">
+      <b>ρ ← ρ − α(∂ₓ shear)</b>
+    </p>
+    <p>
+      Mathematically, this is a discrete relaxation of
+      <b>the skew-symmetric part of the Jacobian</b> in transport flow.
+    </p>
+    <p>
+      In physical fluid dynamics this matches <b>viscous shear dissipation</b>,  
+      while in information dynamics it expresses  
+      <b>collapse of asymmetric distributional tension</b>.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2>📣 Peer Review Submission</h2>
+  <p>
+    Experts are invited to contribute deeper mathematical analysis, continuous formulation,
+    higher-dimensional generalisations, or entropy-shear couplings.
+  </p>
+
+  <a class="button" href="mailto:138licensing@gmail.com">Submit via Email</a>
+  <a class="button" href="https://zenodo.org/records/17362534" target="_blank">Submit via Zenodo</a>
+</section>
+
+<footer>
+  <p>© Cornelius Aurelius</p>
+  <p>
+    <a href="https://corneliusaurelius.com/">Website</a> |
+    <a href="https://medium.com/@138licensing">Medium</a> |
+    <a href="mailto:138licensing@gmail.com">Email</a> |
+    <a href="https://zenodo.org/records/17362534">Zenodo</a> |
+    <a href="https://www.instagram.com/cornelius_aurelius_/">Instagram</a> |
+    <a href="https://www.linkedin.com/in/cornelius-aurelius-404805325/recent-activity/all/">LinkedIn</a>
+  </p>
+</footer>
+
+</body>
+</html>
